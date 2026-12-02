@@ -10,6 +10,7 @@ import { assinaturaDosLembretes } from '../lembretes.js';
 import { cartaoPratica, cartaoLembretes, ligarRotina, ligarLembretes } from './praticas.js';
 import { alertasAtivos, naoLidas } from '../mensagens.js';
 import { cartaoMensagem } from './mensagens.js';
+import { ligarPlayers } from '../audios.js';
 
 // Lembrete mensal da cópia de segurança (depois da primeira semana de uso).
 function precisaDeCopia(conteudo) {
@@ -96,4 +97,6 @@ export function ligarAgora(raiz, conteudo, redesenhar) {
   raiz.querySelector('.botao-apoio')?.addEventListener('click', () => {
     if (store.apoioAtual()?.etapa !== 'pausa') store.salvarApoioAtual(null);
   });
+  // Os áudios das próximas práticas tocam aqui mesmo (um por vez, com o nome na tela bloqueada).
+  return ligarPlayers(raiz);
 }

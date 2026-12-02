@@ -1,6 +1,6 @@
 // Guarda o app e os áudios no celular para funcionar sem internet.
 // Ao publicar uma nova versão, aumente o número abaixo E o de VERSAO_APP em js/ui.js.
-const VERSAO = 'rose-v29';
+const VERSAO = 'rose-v30';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -79,6 +79,13 @@ const ARQUIVOS = [
   'audios/padabhyanga-coco.mp3',
   'audios/meditacao-respiracao.mp3',
   'audios/relaxamento-corpo.mp3',
+  'audios/yoga-nidra.mp3',
+  'audios/metta.mp3',
+  'audios/trataka.mp3',
+  'audios/garshana-rapido.mp3',
+  'audios/garshana.mp3',
+  'audios/sheetali.mp3',
+  'audios/respiracao-bracos.mp3',
 ];
 
 // "reload": busca cada arquivo direto do site, nunca uma cópia velha guardada pelo navegador

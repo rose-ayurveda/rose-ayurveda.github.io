@@ -182,9 +182,14 @@ function desenhar({ manterRolagem = false } = {}) {
         break;
       default:
         tela.innerHTML = telaAgora(conteudo);
-        ligarAgora(tela, conteudo, desenhar);
-        // O relógio ayurvédico se atualiza sozinho a cada minuto.
-        relogioTimer = setInterval(() => desenhar({ manterRolagem: true }), 60_000);
+        pararCronometros = ligarAgora(tela, conteudo, desenhar);
+        // O relógio ayurvédico se atualiza sozinho a cada minuto — mas não enquanto ela ouve
+        // um áudio ou lê o texto de uma prática (redesenhar cortaria o som e fecharia o texto).
+        relogioTimer = setInterval(() => {
+          const ouvindo = [...tela.querySelectorAll('audio')].some(a => !a.paused);
+          const lendo = tela.querySelector('.player details[open]');
+          if (!ouvindo && !lendo) desenhar({ manterRolagem: true });
+        }, 60_000);
     }
   }
   if (visao) {

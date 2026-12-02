@@ -135,9 +135,14 @@ function passoAPasso(conteudo, item) {
     html += `<p><strong>${esc(cha.nome)}</strong> — ${rico(preparo.texto)}</p>
              <a class="botao secundario" href="#/praticas?aba=chas">Abrir o cronômetro do chá</a>`;
   }
-  const guiados = audiosDaCliente(conteudo, item.audios || []);
-  if (guiados.length) html += `<p><strong>Áudio guiado</strong></p>${guiados.map(a => playerHTML(a, { compacto: true })).join('')}`;
   return html;
+}
+
+// Áudios da prática à vista no card, com o texto para ler (como no P.R.A.N.A.; pedido da Rose, 02/12/2026).
+function audiosDaPratica(conteudo, item) {
+  const guiados = audiosDaCliente(conteudo, item.audios || []);
+  if (!guiados.length) return '';
+  return `<p class="rotulo" style="margin:10px 0 0">🎧 ${guiados.length > 1 ? 'Áudios guiados' : 'Áudio guiado'}</p>${guiados.map(a => playerHTML(a)).join('')}`;
 }
 
 // ontem: só "Feito" e "desfazer" (não faz sentido adiar ou pular um dia que já passou).
@@ -169,6 +174,7 @@ export function cartaoPratica(conteudo, item, dia, { compacto = false, ontem = f
           ${passoAPasso(conteudo, item)}
           ${item.alternativa ? `<p class="texto-longo"><strong>${esc(item.alternativa.nome)}:</strong> ${rico(item.alternativa.texto)}</p>` : ''}
         </details>`}
+      ${ontem ? '' : audiosDaPratica(conteudo, item)}
       ${acoes}
     </article>`;
 }
