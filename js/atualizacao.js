@@ -2,6 +2,7 @@
 // sempre sem apagar o histórico da cliente (quadro, diário, flores, selos).
 import { store } from './store.js';
 import { assinaturaDosLembretes } from './lembretes.js';
+import { audio } from './audios.js';
 
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const nomes = lista => new Map((lista || []).map(i => [i.id, i.nome || i.texto || i.titulo || i.id]));
@@ -17,7 +18,9 @@ export function mudancas(antigo, novo) {
   };
   comparar(antigo.rotina, novo.rotina, 'sua rotina');
   comparar(antigo.quadro?.periodos.flatMap(p => p.itens), novo.quadro?.periodos.flatMap(p => p.itens), 'seu Quadro do dia');
-  comparar((antigo.audios || []).map(id => ({ id })), (novo.audios || []).map(id => ({ id })), 'seus áudios');
+  // Os áudios vêm só com o código (ex.: "pausa-do-doce"); o aviso mostra o nome do catálogo.
+  const comNome = ids => (ids || []).map(id => ({ id, nome: audio(id)?.nome || id }));
+  comparar(comNome(antigo.audios), comNome(novo.audios), 'seus áudios');
   comparar(antigo.receitas, novo.receitas, 'suas receitas');
   comparar(antigo.mapa?.chas?.itens, novo.mapa?.chas?.itens, 'seus chás');
   comparar(antigo.selos, novo.selos, 'suas conquistas');
